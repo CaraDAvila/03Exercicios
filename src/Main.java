@@ -1,15 +1,31 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.text.DecimalFormat;
+import java.util.Random;
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        Scanner inp = new Scanner(System.in);
+        Conta c = new Conta();
+        Random ran = new Random();
+        DecimalFormat df = new DecimalFormat("#,##0.00");
+        double valor;
+
+        System.out.print("Correntista: ");
+        c.nome = inp.next();
+        c.numero = ran.nextInt(1000, 9999);
+
+        System.out.print("Valor para deposito RS ");
+        valor = inp.nextDouble();
+        c.depositar(valor);
+
+        System.out.println("Saldo atual RS " + df.format(c.saldo));
+
+        System.out.print("Valor para saque RS ");
+        valor = inp.nextDouble();
+        c.sacar(valor);
+
+        System.out.println("Saldo atual RS " + df.format(c.saldo));
+
     }
 }
