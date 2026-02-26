@@ -1,3 +1,5 @@
+package ex1;
+
 public class Conta {
     String nome;
     int numero;
